@@ -7,6 +7,7 @@ import {LANGS,useI18n} from '../lib/i18n';
 import {useCatalog} from '../lib/catalog';
 import {MaterialIcons} from '@expo/vector-icons';
 import {Alerts} from './Alerts';
+import { HeaderTools } from './HeaderTools';
 export const useDark=()=>useColorScheme().colorScheme==='dark';
 
 function ThemeSwitch(){const {colorScheme,toggleColorScheme}=useColorScheme();const dark=colorScheme==='dark';
@@ -29,12 +30,12 @@ function Menu({onClose}:{onClose:()=>void}){const {t}=useI18n();const {groups,ro
 function Header(){const [open,setOpen]=useState(false);const {t}=useI18n();
  return <View className="z-50 bg-pencil"><View className="flex-row items-center justify-between px-4 py-2">
   <Pressable accessibilityLabel="Menu" onPress={(_e:GestureResponderEvent)=>setOpen(!open)} className="gap-1">{[0].map(i=><MaterialIcons key={i} name="menu" size={30} color="#1B2A41"/>)}</Pressable>
-  <Text className="font-hand text-3xl text-ink">Repair Studio</Text><View className="flex-row items-center gap-3"><LanguageDropdown/><ThemeSwitch/></View></View>
+  <Text className="font-hand text-3xl text-ink">Repair Studio</Text><View className="flex-row items-center gap-3"><LanguageDropdown/><ThemeSwitch/><HeaderTools/></View></View>
   <View className="bg-ink py-1"><Text className="font-hand text-lg text-pencil text-center">{t('a2')}</Text></View>
   {open&&<Menu onClose={()=>setOpen(false)}/>}</View>}
 
 function Banner({side}:{side:'left'|'right'}){const [bad,setBad]=useState(false);const n=side==='left'?'01':'02';
- // custom banners: client/public/models/banner-image-01.jpg and banner-image-02.jpg (web); falls back to a placeholder
+
  const uri=bad||Platform.OS!=='web'?`https://picsum.photos/seed/banner${n}/160/600`:`/models/banner-image-${n}.jpg`;
  return <View className="w-40 p-2 bg-chalk dark:bg-ink"><Image source={{uri}} onError={()=>setBad(true)} className="w-full h-96 rounded" resizeMode="cover"/></View>}
 
@@ -47,7 +48,7 @@ function Footer(){const [now,setNow]=useState(new Date());const path=usePathname
 
 export function Screen({title,children,scroll=true}:{title:string;children:ReactNode;scroll?:boolean}){
  const [busy,setBusy]=useState(true);const dark=useDark();const {width}=useWindowDimensions();
- useEffect(()=>{setBusy(true);if(Platform.OS==='web'){document.title=title+' · Repair Studio'} // web-only document node
+ useEffect(()=>{setBusy(true);if(Platform.OS==='web'){document.title=title+' · Repair Studio'}
   const t=setTimeout(()=>setBusy(false),500);return()=>clearTimeout(t)},[title]);
  const body=busy?<View className="flex-1 items-center justify-center p-10"><ActivityIndicator size="large" color="#F2B705"/></View>:children;
  return <View className="flex-1 bg-paper dark:bg-night"><StatusBar barStyle={dark?'light-content':'dark-content'} backgroundColor="#F2B705"/>

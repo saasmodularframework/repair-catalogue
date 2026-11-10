@@ -7,7 +7,7 @@ import _ from 'lodash';
 import {Screen,H} from '../src/components/Chrome';
 import {useI18n} from '../src/lib/i18n';
 import {Ad,j} from '../src/lib/api';
-const K=[{k:'price',l:'maxPrice',min:50,max:5000,step:50,icon:'attach-money'},{k:'days',l:'maxDays',min:1,max:60,step:1,icon:'schedule'},{k:'crew',l:'maxCrew',min:1,max:12,step:1,icon:'groups'},
+const K=[{k:'price',l:'maxPrice',min:50,max:8640,step:50,icon:'attach-money'},{k:'days',l:'maxDays',min:1,max:60,step:1,icon:'schedule'},{k:'crew',l:'maxCrew',min:1,max:12,step:1,icon:'groups'},
  {k:'area',l:'maxArea',min:5,max:500,step:5,icon:'square-foot'},{k:'rating',l:'minRating',min:1,max:5,step:0.5,icon:'star'},{k:'warranty',l:'maxWarranty',min:0,max:60,step:6,icon:'verified'}] as const;
 export default function Ads(){const {t}=useI18n();const init=useMemo(()=>Object.fromEntries(K.map(c=>[c.k,c.k==='rating'?1:c.max])) as Record<string,number>,[]);
  const [f,setF]=useState(init);const [q,setQ]=useState(init);const [page,setPage]=useState(1);const [res,setRes]=useState<{items:Ad[];pages:number;total:number}>({items:[],pages:1,total:0});

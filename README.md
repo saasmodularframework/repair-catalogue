@@ -12,8 +12,8 @@
 ---
 ## Architecture Overview
 
-* **`server/`**: Powered by Express, keyvaluedatabase, `pdfkit`, and `nodemailer`, and deployed to Vercel as a serverless function architecture.
-* **`client/`**: Developed with Expo, React Native, TypeScript, and Tailwind, with the web build target being deployed directly to Vercel.
+* **`backend/`**: Powered by Express, keyvaluedatabase, `pdfkit`, and `nodemailer`, and deployed to Vercel as a serverless function architecture.
+* **`frontend/`**: Developed with Expo, React Native, TypeScript, and Tailwind, with the web build target being deployed directly to Vercel.
 
 ---
 
@@ -32,6 +32,8 @@
 - **Sitemap**: `<server>/sitemap.xml`
 - **RSS**: `<server>/api/rss/<slug>.xml`
 - **PDF Format**: `<server>/api/orders/<id>/pdf`
+
+
 
 
 
